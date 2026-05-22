@@ -1,0 +1,296 @@
+<html xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuário Gamer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-edit:hover {
+            background: #45a049;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-delete:hover {
+            background: #da190b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9ff;
+            transition: background 0.3s ease;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        .count-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .actions-cell {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>👥 Sistema de Cadastro</h1>
+        <p class="subtitle">Gerenciamento de Usuário Gamer</p>
+    </header>
+
+    <div class="actions">
+        <div>
+            <h2 style="color: #333; display: inline-block; margin-right: 15px;">
+                Lista de Usuário
+            </h2>
+            <span class="count-badge" th:text="${#lists.size(usuarioGamers)} + ' usuário(s)'"></span>
+        </div>
+        <a th:href="@{/novo}" class="btn btn-primary">➕ Novo Usuário</a>
+    </div>
+
+    <!-- Verifica se há pessoas cadastradas -->
+    <div th:if="${pessoas != null and !pessoas.empty}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nickname</th>
+                <th>Email</th>
+                <th>Jogo Favorito</th>
+                <th>Nível</th>
+                <th style="text-align: center;">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Loop para cada pessoa -->
+            <tr th:each="usuario : ${usuarioGamers}">
+
+                <td th:text="${usuario.id}"></td>
+
+                <td style="font-weight:600;"
+                    th:text="${usuario.nickname}">
+                </td>
+
+                <td th:text="${usuario.email}"></td>
+
+                <td th:text="${usuario.jogoFavorito}">
+                </td>
+
+                <td th:text="'Lv. ' + ${usuario.nivel}">
+                </td>
+
+                <td>
+
+                    <div class="actions-cell">
+
+                        <a class="btn btn-edit"
+                           th:href="@{/editar/{id}(id=${usuario.id})}">
+                            ✏️ Editar
+                        </a>
+
+                        <a class="btn btn-delete"
+                           th:href="@{/excluir/{id}(id=${usuario.id})}"
+                           onclick="return confirm('Excluir usuário?')">
+
+                            🗑️ Excluir
+
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- SEM USUÁRIOS -->
+
+    <div class="empty-state"
+         th:if="${#lists.isEmpty(usuarioGamers)}">
+
+        <h2>
+            🎮 Nenhum gamer cadastrado
+        </h2>
+
+        <p>
+            Clique em "Novo Usuário" para adicionar o primeiro jogador.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
